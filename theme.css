@@ -1,0 +1,171 @@
+.theme-toggle { border:1px solid #8888; background:transparent; color:inherit; border-radius:50%; font:22px/1 system-ui; width:42px; height:42px; flex:none; cursor:pointer; }
+:focus-visible {outline:3px solid #e64278; outline-offset:3px}
+html[data-theme=light] {color-scheme:light; --ink:#241f26; --accent:#ac003a}
+html[data-theme=dark] {color-scheme:dark}
+[data-theme=light] :is(body,#header,#about,#timeline,#portfolio,#contact,.lets-talk,.unveil-shell,.site-header,.copyright) {background:#faf8f7!important;color:var(--ink)!important}
+[data-theme=light] :is(.projects article,.lets-talk-card,.timeline-content,.contact-form-container,.info-card,.unveil-index,.unveil-index-head,.unveil-stage3d,.unveil-pill,.cta-ghost,.contact-page input,.contact-page textarea) {background:#fff!important;color:var(--ink)!important;border-color:#d9ced2!important}
+[data-theme=light] :is(nav ul li a,.header-text,.header-text h1,.subtitle,.section-desc,.lets-talk h2,.lets-talk p,.projects p,.projects li,.projects h2,.date,.info-text p,.contact-form-container h2,.input-group label,.unveil-item,.unveil-name,.timeline-content,.timeline-content h3,.timeline-content p,.timeline-content li,.copyright p){color:var(--ink)!important}
+[data-theme=light] :is(.unveil-no,.unveil-kicker,nav ul li a.active,.projects strong,.info-text h4){color:var(--accent)!important}
+[data-theme=light] .unveil-item:is(:hover,.is-active){background:#f8e3ea!important}
+[data-theme=light] .logo {background:transparent}
+[data-theme=light] .carousel-card,[data-theme=light] .keyboard-3d-wrapper,[data-theme=light] .cmd-terminal {color:white;background:#121015}
+@media(max-width:800px){[data-theme=light] #sideMenu{background:#fff!important}}
+.cta:active,.theme-toggle:active{transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+
+  .reveal{opacity:1!important;transform:none!important}
+}
+.carousel-viewport {overflow:hidden;mask-image:none;max-width:1410px;touch-action:pan-y pinch-zoom}
+.carousel-card {scroll-snap-align:start}
+.slide-controls {display:flex;justify-content:flex-end;gap:8px}
+.slide-controls button {width:44px;height:44px;border:1px solid #8888;border-radius:12px;background:transparent;color:inherit;font-size:21px;cursor:pointer}
+.slide-controls button:disabled {opacity:.35;cursor:default}
+.slide-controls button:enabled:hover,.theme-toggle:hover {background:#ee346019}
+[data-theme=light] .timeline-card {background:#fff;color:#241f26}
+[data-theme=light] :is(.timeline-date,.timeline-card li,.timeline-card h3,.timeline-card p,.role-line,.contact-title-container h1){color:var(--ink)!important}
+.menu-control {display:none;background:transparent;border:0;color:inherit;font:25px/1 system-ui;min-width:44px;min-height:44px;cursor:pointer}
+@media only screen and (max-width: 600px) {.menu-control{display:inline-grid;place-items:center}.menu-close{position:absolute;top:12px;right:10px}.theme-toggle{margin-left:auto;margin-right:8px}}
+[data-theme=light] .unveil-index-head,[data-theme=light] .unveil-list {background:#fff!important}
+.cta,.keyboard-3d-wrapper,.projects article,.lets-talk-card,.contact-form-container,.info-card,.carousel-card{box-shadow:none!important}
+.cta{justify-content:center;min-height:44px}
+.cta-primary,.cta-primary:hover,.contact-page .btn-submit-futuristic{background:#bd1649;box-shadow:none}
+.cta-primary::before{display:none}
+.site-header .container{max-width:1360px;margin:auto;padding-inline:clamp(16px,4vw,64px)}
+nav{gap:8px;flex-wrap:nowrap}
+nav ul{margin-left:auto}
+nav ul li{margin-inline:clamp(4px,.9vw,16px)}
+nav ul li:last-child:has(.menu-close){margin:0}
+.theme-toggle{min-width:44px;height:44px}
+@media (min-width:601px) and (max-width:900px){
+.site-header nav{flex-wrap:wrap}
+.site-header nav ul{order:3;width:100%;display:flex;justify-content:center;flex-wrap:wrap;margin:0}
+.site-header nav ul a{display:inline-flex;align-items:center;min-height:44px}
+.theme-toggle{margin-left:auto}
+}
+@media(max-width:768px){
+.projects article{padding:clamp(8px,2.4vw,16px)!important}
+.projects article h2{font-size:1rem!important}
+.projects article :is(p,ul){font-size:.875rem!important;line-height:1.4!important}
+.projects article .date{font-size:11px!important}
+.timeline-card :is(p,li){font-size:14px!important}
+.contact-page .input-group :is(input,textarea){font-size:16px}
+}
+@media(max-width:600px){
+.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px;margin-inline:auto}
+.hero-actions .cta{padding-inline:6px}
+.lets-talk-actions,.slide-controls{justify-content:center}
+}
+
+[data-theme=light] .contact-page {
+  --social-fill: #fff;
+  --social-ink: #222;
+  --social-ring: rgba(0,0,0,.45);
+}
+[data-theme=light] .contact-title-container h1 {
+  background-image: linear-gradient(135deg, #111, #595959);
+}
+[data-theme=light] .copyright p {background: #f0edeb;}
+
+@media (max-width: 600px) {
+  #header {min-height: 100svh;}
+  .container {padding-inline: 16px;}
+  .hero-container {padding: 20px 16px;}
+  .hero-flex-layout {gap: 20px;}
+  .hero-actions {margin-top: 16px;}
+  .keyboard-3d-wrapper {height: clamp(216px, 60vw, 275px);}
+  .keyboard-info-box {margin-top: 8px; min-height: 3em;}
+  #about, #timeline, #portfolio {padding-block: 48px;}
+  #about .row {gap: 16px;}
+  .about-col-1 {margin-bottom: 0;}
+  .about-col-1 img {max-width: min(64vw, 240px) !important; height: auto;}
+  .subtitle {font-size: 1.75rem; margin-bottom: 16px;}
+  .timeline {margin-top: 32px;}
+  .timeline-card {padding: 12px 16px !important;}
+  .lets-talk {padding: 16px 0 32px;}
+  .lets-talk-card {padding: 14px 16px; gap: 10px;}
+  .lets-talk-card h2 {font-size:1.2rem; margin-bottom:4px;}
+  .lets-talk-card p {line-height:1.4;}
+  .lets-talk-actions {gap:8px;}
+  .lets-talk-actions .cta {padding:7px 12px;}
+  .projects article header h2 {font-size: .9375rem !important;}
+}
+
+/* Offset the mobile scene's camera framing, using the same canvas for hit testing. */
+@media (max-width: 600px) {
+  #canvas3d {transform:translate(12%, -13%);}
+}
+.contact-page .social-icons .instagram i {color:#ff5fa2}
+.contact-page .social-icons .linkedin i {color:#00a0e9}
+.contact-page .social-icons .github i {color:#fff}
+.contact-page .social-icons .whatsapp i {color:#25d366}
+.contact-page .social-icons .email i {color:#ff004f}
+.contact-page .social-icons .web i {color:#ffeb3b}
+[data-theme=light] .contact-page .social-icons :is(.github,.web) i {
+  filter:drop-shadow(0 0 1px #333) drop-shadow(0 0 .5px #333);
+}
+.slide-controls button {display:grid;place-items:center;padding:0;flex:0 0 44px;}
+.slide-arrow {width:12px;height:12px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateX(-2px) rotate(45deg);}
+.slide-arrow.previous {transform:translateX(2px) rotate(-135deg);}
+
+.role-name {color:#ff004f;font-weight:600;}
+#timeline {padding-block:48px;}
+.timeline {margin-top:28px;}
+.timeline-item {margin-bottom:26px;}
+.timeline-item:last-child {margin-bottom:0;}
+.timeline-card {padding:20px 24px;background:#1c191c;border:1px solid #47353c;border-radius:12px;box-shadow:0 3px 12px #0002;}
+.timeline-card:hover {background:#211d20;transform:translateY(-2px);}
+.timeline-card .company {margin-bottom:8px;}
+.timeline-dot {box-shadow:0 0 0 3px #ad22422b;}
+[data-theme=light] .timeline::before {background:#ab8791;}
+[data-theme=light] .timeline-card {background:#fff;border-color:#dbcbd0;box-shadow:0 3px 12px #4820320c;}
+[data-theme=light] #contact .input-group :is(input,textarea):is(:focus,:not(:placeholder-shown)) ~ label {
+  color:#ae0038!important;background:#fff;
+}
+.contact-page #msg.is-error {line-height:1.45;text-align:center;}
+.copyright {padding-top:4px;}
+.copyright p {padding-block:8px;}
+@media(max-width:600px) {
+  #sideMenu {padding-left:2px;}
+  #timeline {padding-block:32px;}
+  .timeline {margin-top:16px;}
+  .timeline-item {margin-bottom:16px!important;}
+  .timeline-item:last-child {margin-bottom:0!important;}
+  .keyboard-info-box {min-height:0;}
+  #kbd-desc {font-size:.75rem;line-height:1.4;max-width:100%;}
+  .projects article :is(p,ul) {font-size:.8125rem!important;line-height:1.42!important;}
+  .contact-page #msg.is-error {font-size:.75rem;}
+}
+.contact-page #msg {transition:opacity .2s ease;}
+.contact-page .input-group label {transition:top .2s ease,left .2s ease,transform .2s ease;}
+
+.carousel-viewport {container-type:inline-size;}
+#portfolio .card-img-wrapper {height:auto!important;aspect-ratio:16/9;}
+#portfolio .card-img-wrapper img {display:block;object-fit:contain;transform:none;}
+#portfolio .card-content .card-badge {position:static;align-self:flex-start;margin:0 0 8px;}
+#portfolio .carousel-card:focus-visible .hover-details,
+#portfolio .carousel-card:focus-within:has(.explore-btn:focus) .hover-details {opacity:1;visibility:visible;transform:none;}
+#portfolio .hover-details {overflow:auto;}
+.featured-projects {grid-template-columns:repeat(2,minmax(0,1fr));}
+.featured-projects .featured-shot {display:block;width:100%;height:auto;object-fit:contain;border-radius:6px;}
+.project-group-title {margin:12px clamp(2px, 2vw, 20px) 4px;font-size:clamp(1.25rem, 2.4vw, 2rem);}
+#side-heading {font-size:clamp(1.1rem, 2vw, 1.5rem);}
+.featured-projects article {display:flex;flex-direction:column;}
+.featured-projects article header {min-height:0!important;}
+.featured-projects .level {margin:10px 0 0;}
+.featured-projects .explore-btn {align-self:flex-start;margin-top:auto;}
+.project-integrations {margin:0 5px 12px;text-align:left;}
+.project-integrations summary {cursor:pointer;font-weight:600;}
+.featured-divider {border:0;border-top:1px solid #8886;margin:16px 20px;}
+@media(max-width:600px) {
+  #portfolio .carousel-card {width:100cqw!important;}
+  .projects.featured-projects {grid-template-columns:minmax(0,1fr)!important;}
+}
+
+@media (max-width:768px) {
+  .lets-talk-actions {align-self:center;}
+  .lets-talk-actions .cta {flex:none;width:auto;min-width:0;font-size:.8125rem;padding:6px 12px;}
+}
+
+/* Hidden mobile menu: no shadow while parked off-screen (it showed as a grey edge in light mode) */
+body:not(.menu-open) nav ul{box-shadow:none}

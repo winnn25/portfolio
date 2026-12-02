@@ -129,18 +129,6 @@ nav ul li a:hover::after{
   font-weight: 600;
 }
 
-.typed-caret {
-  color: #ff004f;
-  margin-left: 2px;
-  animation: blink 0.9s infinite;
-}
-
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
-
-
 /*------------- About -------------- */
 #about{
     padding: 100px 0;
@@ -210,7 +198,6 @@ nav ul li a:hover::after{
 }
 
 /* -------------------- Tech Stack -------------------- */
-
 
 /* -------------------- Timeline -------------------- */
 #timeline {
@@ -431,12 +418,6 @@ nav ul li a:hover::after{
     display: flex;
     gap: 30px;
     width: max-content;
-    /* --loop-width / --loop-duration are set by script.js (one full set of cards) */
-    animation: loopMarquee var(--loop-duration, 32s) linear infinite;
-}
-.carousel-track:hover,
-.carousel-track.paused {
-    animation-play-state: paused !important;
 }
 .carousel-card {
     border: 1px solid rgba(255, 0, 79, 0.15);
@@ -580,15 +561,6 @@ nav ul li a:hover::after{
     box-shadow: 0 4px 12px rgba(255, 255, 255, 0.35);
 }
 
-@keyframes loopMarquee {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(calc(-1 * var(--loop-width, 50%)));
-    }
-}
-
 /* Responsive adjustment for moving carousel on smaller devices */
 @media (max-width: 600px) {
     .carousel-card {
@@ -676,36 +648,6 @@ nav ul li a:hover::after{
     display: inline-block;
     transition: transform 0.3s, text-shadow 0.3s, color 0.3s;
 }
-/* Brand colors with elegant glow on hover */
-.social-icons a.instagram {
-    color: #E1306C !important;
-}
-.social-icons a.linkedin {
-    color: #0077B5 !important;
-}
-.social-icons a.github {
-    color: #ffffff !important;
-}
-.social-icons a.whatsapp {
-    color: #25D366 !important;
-}
-
-.social-icons a:hover{
-    transform: translateY(-5px);
-}
-.social-icons a.instagram:hover {
-    text-shadow: 0 0 15px rgba(225, 48, 108, 0.6);
-}
-.social-icons a.linkedin:hover {
-    text-shadow: 0 0 15px rgba(0, 119, 181, 0.6);
-}
-.social-icons a.github:hover {
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
-}
-.social-icons a.whatsapp:hover {
-    text-shadow: 0 0 15px rgba(37, 211, 102, 0.6);
-}
-
 /* Force side-by-side responsive layout above mobile break point */
 @media (min-width: 769px) {
     #contact .row {
@@ -755,16 +697,16 @@ form input, form textarea {
     border-radius: 5px;
 }
 .copyright{
-    padding-top: 11px; /* Reduced by 4px as requested */
+    padding-top: 11px;
 }
 .copyright p{
     width: 100%;
     text-align: center;
-    padding: 11px 0px; /* Reduced by 4px as requested */
+    padding: 11px 0px;
     color: rgba(255, 255, 255, 0.35);
     background-color: #181818;
     text-transform: uppercase;
-    font-size: 0.64rem; /* Slightly reduced as requested */
+    font-size: 0.64rem;
     line-height: 1.5;
     font-weight: 900;
     font-family: "MV Boli", "Patrick Hand", cursive;
@@ -824,7 +766,7 @@ form input, form textarea {
     article header {
         padding-top: 2px !important;
         padding-bottom: 6px !important;
-        min-height: 52px !important; /* Aligns all images perfectly parallel on mobile */
+        min-height: 52px !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: flex-start !important;
@@ -888,7 +830,7 @@ form input, form textarea {
     }
 }
 article {
-    background: rgba(10, 10, 10, 0.65); /* Reduced opacity as requested so background stars are more visible */
+    background: rgba(10, 10, 10, 0.65);
     border: 1px solid rgba(255, 0, 79, 0.15);
     border-radius: 14px;
     padding: 30px;
@@ -916,7 +858,7 @@ article header{
 .projects .date{
     color: #cccccc8a;
     padding-bottom: 2px; /* Reduced padding space */
-    font-size: 0.65rem; /* Reduced text size as requested */
+    font-size: 0.65rem;
     letter-spacing: 0.8px;
     text-transform: uppercase;
     display: block; /* Ensure it wraps gracefully without br */
@@ -1119,7 +1061,6 @@ body.unveil-certs *{
   -webkit-tap-highlight-color: transparent !important;
   -webkit-tap-highlight-color: rgba(0,0,0,0) !important;
 }
-
 
 .unveil-pill:hover{
   transform: translateY(-1px);
@@ -1498,8 +1439,6 @@ body.unveil-certs *{
     max-width: 80%;
 }
 
-
-
 /*--------------- CSS for Small Screen -------------- */
 
 /*--------------- CSS for Small Screen -------------- */
@@ -1714,18 +1653,9 @@ body.menu-open .fa-bars {
         margin: 5px 12px 5px 0;
     }
     .copyright p{
-        font-size: 8.5px; /* Slightly reduced as requested */
+        font-size: 8.5px;
     }
 }
-
-
-
-
-
-
-
-
-
 
 /* =========================
    UNVEIL-STYLE CERTS (3D DEPTH STACK)
@@ -1817,7 +1747,6 @@ body.unveil-certs #navbar{ display:block; }
   padding:10px 18px 18px;
   min-height:0;
 }
-
 
 .unveil-kicker{
   font-size:11px;
@@ -1945,7 +1874,7 @@ body.unveil-certs #navbar{ display:block; }
 
 @media (max-width: 980px){
   body.unveil-certs .unveil-shell {
-    padding: 8px 12px 16px 12px !important; /* Added 2px of top padding as requested to relieve compression */
+    padding: 8px 12px 16px 12px !important;
   }
   .unveil-main{ 
     display: flex !important;
@@ -2045,7 +1974,6 @@ body.unveil-certs .unveil-index,
 body.unveil-certs .unveil-stage3d{
   min-height: 0;
 }
-
 
 /* Futuristic Cyberpunk Contact Page - Red & Black Theme */
 .contact-page {
@@ -2265,154 +2193,31 @@ body.unveil-certs .unveil-stage3d{
 }
 
 .contact-page .social-icons a {
-    width: 45px !important; /* 45px for laptop view as requested */
-    height: 45px !important; /* 45px for laptop view as requested */
-    background: #111111 !important; /* solid black fill */
-    border: 2px solid rgba(255, 255, 255, 0.03); /* very subtle dark edge */
-    border-radius: 50% !important; /* fully rounded circle */
-    display: inline-flex !important;
+    width: 45px !important;
+    height: 45px !important;
+    background: var(--social-fill);
+    color: var(--social-ink);
+    border: 1px solid var(--social-ring);
+    border-radius: 50%;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.8), 0 3px 10px rgba(0, 0, 0, 0.5);
-    margin: 0 !important;
-    flex-shrink: 0 !important; /* Prevent squeezing into ovals on smaller screens */
-    aspect-ratio: 1 / 1 !important;
+    margin: 0;
+    flex-shrink: 0;
+    transition: transform .18s ease, border-color .18s ease;
 }
-
-.contact-page .social-icons a i {
-    font-size: 16px !important; /* Slightly smaller for 45px bubble balance */
-    display: inline-block;
-    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+.contact-page {
+    --social-fill: #080808;
+    --social-ink: #f5f5f5;
+    --social-ring: rgba(255,255,255,.47);
 }
-
-/* 1. Instagram (Pink) */
-.contact-page .social-icons a.instagram {
-    border: 1px solid rgba(255, 95, 162, 0.15);
+.contact-page .social-icons a i { color: inherit; font-size: 16px; }
+.contact-page .social-icons a:is(:hover,:focus-visible) {
+    border-color: currentColor;
+    transform: translateY(-2px);
+    color: var(--social-ink);
 }
-.contact-page .social-icons a.instagram i {
-    color: #ff5fa2 !important;
-}
-.contact-page .social-icons a.instagram:hover {
-    background: #180d12 !important;
-    border-color: #ff5fa2 !important;
-    box-shadow: 0 0 18px rgba(255, 95, 162, 0.45);
-    transform: translateY(-5px) scale(1.05);
-}
-.contact-page .social-icons a.instagram:hover i {
-    text-shadow: 0 0 10px rgba(255, 95, 162, 0.8);
-    transform: scale(1.1);
-}
-
-/* 2. LinkedIn (Blue) */
-.contact-page .social-icons a.linkedin {
-    border: 1px solid rgba(0, 119, 181, 0.15);
-}
-.contact-page .social-icons a.linkedin i {
-    color: #00a0e9 !important;
-}
-.contact-page .social-icons a.linkedin:hover {
-    background: #0d1620 !important;
-    border-color: #00a0e9 !important;
-    box-shadow: 0 0 18px rgba(0, 160, 233, 0.45);
-    transform: translateY(-5px) scale(1.05);
-}
-.contact-page .social-icons a.linkedin:hover i {
-    text-shadow: 0 0 10px rgba(0, 160, 233, 0.8);
-    transform: scale(1.1);
-}
-
-/* 3. GitHub (White/Silver) */
-.contact-page .social-icons a.github {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-.contact-page .social-icons a.github i {
-    color: #ffffff !important;
-}
-.contact-page .social-icons a.github:hover {
-    background: #222222 !important;
-    border-color: #ffffff !important;
-    box-shadow: 0 0 18px rgba(255, 255, 255, 0.4);
-    transform: translateY(-5px) scale(1.05);
-}
-.contact-page .social-icons a.github:hover i {
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
-    transform: scale(1.1);
-}
-
-/* 4. WhatsApp (Green) */
-.contact-page .social-icons a.whatsapp {
-    border: 1px solid rgba(37, 211, 102, 0.15);
-}
-.contact-page .social-icons a.whatsapp i {
-    color: #25d366 !important;
-}
-.contact-page .social-icons a.whatsapp:hover {
-    background: #0d1e13 !important;
-    border-color: #25d366 !important;
-    box-shadow: 0 0 18px rgba(37, 211, 102, 0.45);
-    transform: translateY(-5px) scale(1.05);
-}
-.contact-page .social-icons a.whatsapp:hover i {
-    text-shadow: 0 0 10px rgba(37, 211, 102, 0.8);
-    transform: scale(1.1);
-}
-
-/* 5. Email (Red) */
-.contact-page .social-icons a.email {
-    border: 1px solid rgba(255, 0, 79, 0.15);
-}
-.contact-page .social-icons a.email i {
-    color: #ff004f !important;
-}
-.contact-page .social-icons a.email:hover {
-    background: #200a10 !important;
-    border-color: #ff004f !important;
-    box-shadow: 0 0 18px rgba(255, 0, 79, 0.45);
-    transform: translateY(-5px) scale(1.05);
-}
-.contact-page .social-icons a.email:hover i {
-    text-shadow: 0 0 10px rgba(255, 0, 79, 0.8);
-    transform: scale(1.1);
-}
-
-/* 6. Web (Yellow) */
-.contact-page .social-icons a.web {
-    border: 1px solid rgba(255, 235, 59, 0.15);
-}
-.contact-page .social-icons a.web i {
-    color: #ffeb3b !important;
-}
-/* Ensure fa-light fa-globe renders as a beautiful yellow outline SVG with no fill */
-.contact-page .social-icons a.web .fa-light.fa-globe {
-    display: inline-block;
-    width: 18px;
-    height: 18px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffeb3b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cline x1='2' y1='12' x2='22' y2='12'/%3E%3Cpath d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/%3E%3C/svg%3E") !important;
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    transition: all 0.35s ease;
-}
-.contact-page .social-icons a.web .fa-light.fa-globe::before {
-    content: none !important; /* Hide Font Awesome default character to prevent overlap */
-}
-.contact-page .social-icons a.web:hover {
-    background: #201e0a !important;
-    border-color: #ffeb3b !important;
-    box-shadow: 0 0 18px rgba(255, 235, 59, 0.45);
-    transform: translateY(-5px) scale(1.05);
-}
-.contact-page .social-icons a.web:hover i {
-    text-shadow: 0 0 10px rgba(255, 235, 59, 0.8);
-    transform: scale(1.1);
-}
-.contact-page .social-icons a.web:hover .fa-light.fa-globe {
-    filter: drop-shadow(0 0 5px rgba(255, 235, 59, 0.8));
-    transform: scale(1.1);
-}
-
 /* Active navigation links (keeps styling selected) */
 nav ul li a.active {
   color: #ff004f !important;
@@ -2505,7 +2310,6 @@ nav ul li a.active::after {
         margin-top: 15px !important;
         margin-bottom: 5px !important;
     }
-    /* Single-row mobile layout for social icons as requested, avoiding any cropping */
     .contact-page .social-icons {
         display: flex !important;
         flex-direction: row !important;
@@ -2516,8 +2320,8 @@ nav ul li a.active::after {
         width: 100% !important;
     }
     .contact-page .social-icons a {
-        width: 40px !important; /* Increased by 2px to 40px for a better look */
-        height: 40px !important; /* Increased by 2px to 40px for a better look */
+        width: 40px !important;
+        height: 40px !important;
         padding: 0 !important;
         display: flex !important;
         align-items: center !important;
@@ -2525,7 +2329,7 @@ nav ul li a.active::after {
         flex-shrink: 0 !important;
     }
     .contact-page .social-icons a i {
-        font-size: 16px !important; /* Increased by 1px to 16px */
+        font-size: 16px !important;
         line-height: 1 !important;
     }
     .contact-page .social-icons a.web .fa-light.fa-globe {
@@ -2533,7 +2337,6 @@ nav ul li a.active::after {
         height: 16px !important;
     }
 }
-
 
 /* ==================== Windows CMD Terminal Styling ==================== */
 .cmd-terminal {
@@ -2785,199 +2588,50 @@ nav ul li a.active::after {
     font-size: 6px !important;
 }
 
-
 /* ==================== 3D Interactive Keyboard Hero Layout ==================== */
+
 .hero-container {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    padding-top: 30px;
-    padding-bottom: 30px;
+    flex: 1; display: grid; align-items: center;
+    width: 100%; max-width: 1360px; margin-inline: auto;
+    padding: clamp(28px,6vh,72px) clamp(20px,5vw,80px);
 }
-
 .hero-flex-layout {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
+    display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    align-items: center; gap: clamp(24px,4vw,64px);
 }
-
-@media only screen and (min-width: 992px) {
-    .hero-flex-layout .header-text {
-        width: 35% !important;
-        margin-top: 0 !important;
-        max-width: none !important;
-    }
-    
-    .keyboard-3d-side-wrapper {
-        width: 55% !important;
-        max-width: none !important;
-        margin: 0 !important;
-    }
+.hero-flex-layout .header-text { margin: 0; min-width: 0; }
+.hero-flex-layout h1 {
+    font: 700 clamp(36px,4.6vw,68px)/1.04 system-ui,sans-serif;
+    letter-spacing: -.048em; margin-block: 12px;
 }
-
-.keyboard-3d-side-wrapper {
-    width: 100%;
-    z-index: 10;
-}
-
-/* Bento-style glassmorphism 3D canvas wrapper (Enlarged container) */
+.keyboard-3d-side-wrapper {min-width:0;width:100%; margin-inline:auto}
 .keyboard-3d-wrapper {
-    width: 100%;
-    height: 460px;
-    position: relative;
-    background: radial-gradient(circle at 50% 50%, rgba(20, 10, 15, 0.6) 0%, rgba(5, 5, 8, 0.9) 100%);
-    border: 1px solid rgba(255, 0, 79, 0.16);
-    border-radius: 20px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 
-                0 0 40px rgba(255, 0, 79, 0.04),
-                inset 0 0 20px rgba(255, 255, 255, 0.02);
-    overflow: hidden;
-    backdrop-filter: blur(10px);
-    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    position:relative; overflow:hidden; isolation:isolate;
+    height:clamp(320px,34vw,460px); border-radius:18px;
+    background:#121015; border:1px solid #8884; color:white;
 }
-
-.keyboard-3d-wrapper:hover {
-    border-color: rgba(255, 0, 79, 0.35);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 
-                0 0 50px rgba(255, 0, 79, 0.1),
-                inset 0 0 25px rgba(255, 255, 255, 0.03);
-}
-
-#canvas3d {
+#canvas3d {display:block; width:100%; height:100%; outline:none}
+.keyboard-info-box {text-align:center; margin:14px auto 0; max-width:40ch; min-height:4em}
+.kbd-heading {font-size:15px; line-height:1.4; font-weight:650}
+.kbd-desc {font-size:13px; line-height:1.5; margin-top:3px}
+#keyboard-poster {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    display: block;
-    outline: none;
+    object-fit: contain;
+    background: #080808;
 }
-
-/* Premium Floating Readout HUD (Compact size & floating) */
-.keyboard-info-box {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    max-width: 250px;
-    z-index: 10;
-    pointer-events: none;
-    background: rgba(10, 10, 13, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-left: 3px solid #ff004f;
-    border-radius: 10px;
-    padding: 10px 14px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-    transition: transform 0.3s ease;
+#keyboard-poster[hidden] { display: none; }
+@media(max-width:991px) {
+    .hero-flex-layout {grid-template-columns:minmax(0,1fr); justify-items:center; gap:28px}
+    .hero-flex-layout .header-text {text-align:center;width:100%; margin:0}
+    .hero-flex-layout .header-text :is(p,h1) {text-align:center}
+    .hero-flex-layout h1 {font-size:clamp(31px,6.4vw,52px)}
+    .hero-actions {justify-content:center}
+    .keyboard-3d-side-wrapper {max-width:560px}
+    .keyboard-3d-wrapper {height:clamp(275px,60vw,370px)}
 }
-
-.kbd-heading {
-    font-size: 14px;
-    font-weight: 700;
-    color: #ffffff;
-    margin: 0 0 4px 0;
-    font-family: "Poppins", sans-serif;
-    letter-spacing: -0.1px;
-    transition: color 0.25s ease;
-}
-
-.kbd-desc {
-    font-size: 11px;
-    color: #b0b0b5;
-    line-height: 1.4;
-    margin: 0;
-    font-weight: 400;
-    transition: color 0.25s ease;
-}
-
-/* ==================== Responsive 3D Keyboard Styling ==================== */
-@media only screen and (max-width: 1024px) {
-    .keyboard-3d-wrapper {
-        height: 460px;
-    }
-}
-
-@media only screen and (max-width: 991px) {
-    .hero-container {
-        padding-top: 45px !important; /* Slightly reduced height padding after the nav bar header */
-        padding-bottom: 25px !important;
-    }
-    .hero-flex-layout {
-        flex-direction: column-reverse;
-        text-align: left !important;
-    }
-    .hero-flex-layout .header-text {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin-top: 15px !important; /* Slightly reduced spacing after the keyboard container */
-        display: block !important;
-        text-align: left !important; /* Push intro text to the left side */
-    }
-    .hero-flex-layout .header-text p,
-    .hero-flex-layout .header-text h1,
-    .hero-flex-layout .header-text .role-line {
-        text-align: left !important; /* Ensure all children align left */
-    }
-    .keyboard-3d-side-wrapper {
-        position: relative;
-        width: 100%;
-        max-width: 600px;
-        margin: 0 auto 10px auto;
-    }
-    .keyboard-3d-wrapper {
-        height: 400px;
-    }
-    .keyboard-info-box {
-        max-width: 190px;
-        padding: 8px 12px;
-    }
-    .kbd-heading {
-        font-size: 13px;
-    }
-    .kbd-desc {
-        font-size: 10px;
-        line-height: 1.3;
-    }
-}
-
-@media only screen and (max-width: 600px) {
-    .hero-container {
-        padding-top: 35px !important; /* Slightly reduced height padding after the nav bar header */
-        padding-bottom: 15px !important;
-    }
-    .hero-flex-layout .header-text h1 {
-        font-size: 24px !important; /* Reduced name size on mobile view as requested */
-    }
-    .keyboard-3d-side-wrapper {
-        margin-bottom: 10px;
-    }
-    .keyboard-3d-wrapper {
-        height: 320px;
-        border-radius: 16px;
-    }
-    .keyboard-info-box {
-        top: 8px;
-        left: 8px;
-        max-width: 155px;
-        padding: 6px 10px;
-        border-left: 2px solid #ff004f;
-    }
-    .kbd-heading {
-        font-size: 11px;
-        margin-bottom: 2px;
-    }
-    .kbd-desc {
-        font-size: 8.5px;
-        line-height: 1.25;
-    }
-}
-
-
-
-
-
-
-
 /* ==================== Hero call-to-action buttons ==================== */
 .hero-actions {
     display: flex;

@@ -11,91 +11,46 @@ window.addEventListener("scroll", () => {
   });
 });
 
-// ------------------- Nav Bar -------------------
-function initNavbar() {
-  sideMenu = document.getElementById("sideMenu");
+async function loadFragment(id, path) {
+  const container = document.getElementById(id);
+  if (!container || container.innerHTML.trim()) return;
 
-  // Add auto-close listener and dynamic active class checking
-  if (sideMenu) {
-    const links = sideMenu.querySelectorAll("a");
-    const currentPath = window.location.pathname;
-    const cleanPath = currentPath.split("/").pop() || "index.html";
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`Could not load ${path}: ${response.status}`);
+  container.innerHTML = await response.text();
+}
 
-    // Helper to clean active classes
-    const clearActive = () => links.forEach(l => l.classList.remove("active"));
+async function initNavbar() {
+  await loadFragment('navbar', 'navbar.html');
+  syncTheme();
 
-    links.forEach(link => {
-      link.addEventListener("click", () => {
-        closeMenu();
-        clearActive();
-        link.classList.add("active");
-      });
+  const menu = document.getElementById('sideMenu');
+  if (!menu) return;
 
-      // Clean href check to highlight active navigation link
-      const href = link.getAttribute("href") || "";
-      if (cleanPath === "projects.html" && href === "projects.html") {
-        link.classList.add("active");
-      } else if (cleanPath === "certs.html" && href === "certs.html") {
-        link.classList.add("active");
-      } else if (cleanPath === "contact.html" && href === "contact.html") {
-        link.classList.add("active");
-      } else if (cleanPath === "index.html" || cleanPath === "" || cleanPath === "/") {
-        if (href === "index.html#header" || href === "index.html") {
-          link.classList.add("active");
-        }
-      }
+  const nav = menu.closest('nav');
+  const openButton = nav.querySelector('.menu-control:not(.menu-close)');
+  function setMenuOpen(open) {
+    menu.style.right = open ? '0' : '-170px';
+    document.body.classList.toggle('menu-open', open);
+    openButton.setAttribute('aria-expanded', String(open));
+  }
+  openButton.addEventListener('click', () => setMenuOpen(true));
+  nav.querySelector('.menu-close').addEventListener('click', () => setMenuOpen(false));
+
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const links = menu.querySelectorAll('a');
+  for (const link of links) {
+    const href = link.getAttribute('href');
+    link.classList.toggle('active', href === page || (page === 'index.html' && href === 'index.html#header'));
+    link.addEventListener('click', () => {
+      setMenuOpen(false);
+      for (const item of links) item.classList.toggle('active', item === link);
     });
   }
 }
 
-const navbarEl = document.getElementById("navbar");
-if (navbarEl) {
-  if (navbarEl.children.length > 0 || navbarEl.innerHTML.trim() !== "") {
-    initNavbar();
-  } else {
-    fetch("navbar.html")
-      .then(response => response.text())
-      .then(data => {
-        navbarEl.innerHTML = data;
-        initNavbar();
-      });
-  }
-}
-
-// ------------------- Footer -------------------
-const footerEl = document.getElementById("footer");
-if (footerEl) {
-  if (footerEl.children.length > 0 || footerEl.innerHTML.trim() !== "") {
-    // Already populated
-  } else {
-    fetch("footer.html")
-      .then(response => response.text())
-      .then(data => {
-        footerEl.innerHTML = data;
-      });
-  }
-}
-
-// ------------------- Mobile Menu -------------------
-// NOTE: #sideMenu exists inside navbar.html, so it becomes available only AFTER the fetch() above.
-// We assign it after navbar injection.
-var sideMenu = null;
-
-function openMenu() {
-    if (!sideMenu) sideMenu = document.getElementById("sideMenu");
-    if (sideMenu) {
-        sideMenu.style.right = "0";
-        document.body.classList.add("menu-open");
-    }
-}
-
-function closeMenu() {
-    if (!sideMenu) sideMenu = document.getElementById("sideMenu");
-    if (sideMenu) {
-        sideMenu.style.right = "-170px";
-        document.body.classList.remove("menu-open");
-    }
-}
+initNavbar().catch(console.error);
+loadFragment('footer', 'footer.html').catch(console.error);
 
 // ------------------- Google Form Logic -------------------
 const form = document.forms ? document.forms['submit-to-google-sheet'] : null;
@@ -128,7 +83,7 @@ if (form) {
             setTimeout(() => { msg.innerHTML = ""; }, 4000);
         } catch (error) {
             console.error('Contact form error:', error);
-            showMsg("Sorry, your message couldn't be sent. Please try again or email me directly.", true);
+            showMsg("Sorry, your message couldn't be sent.<br>Please try again or email me directly.", true);
         } finally {
             if (submitBtn) submitBtn.disabled = false;
         }
@@ -138,13 +93,12 @@ if (form) {
 // ------------------- Typing effect  -------------------
 (function () {
   const el = document.getElementById("typed-role");
-  if (!el) return; // only run on pages that have it
-  const articleEl = document.getElementById("typed-article");
-
-  const roles = ["Web Developer", "App Developer"];
-  // "a Web Developer" but "an App Developer"
-  const articleFor = (word) => (/^[aeiou]/i.test(word) ? "an" : "a");
-
+  if (!el) return;
+  const roles = ["Web", "Software"];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = roles[0];
+    return;
+  }
   let roleIndex = 0;
   let charIndex = 0;
   let deleting = false;
@@ -158,13 +112,12 @@ if (form) {
     const current = roles[roleIndex];
 
     if (!deleting) {
-      // typing
-      if (charIndex === 0 && articleEl) articleEl.textContent = articleFor(current);
+
       el.textContent = current.slice(0, charIndex + 1);
       charIndex++;
 
       if (charIndex === current.length) {
-        // pause then start deleting
+
         setTimeout(() => {
           deleting = true;
           tick();
@@ -174,12 +127,12 @@ if (form) {
 
       setTimeout(tick, typingSpeed);
     } else {
-      // deleting
+
       el.textContent = current.slice(0, charIndex - 1);
       charIndex--;
 
       if (charIndex === 0) {
-        // move to next word
+
         deleting = false;
         roleIndex = (roleIndex + 1) % roles.length;
 
@@ -194,12 +147,9 @@ if (form) {
   tick();
 })();
 
-
-// ------------------- ChatBot Logic  -------------------
-
-
 // ------------------- Glowing Neon Slash Mouse Trail -------------------
 (function () {
+  if (document.body.classList.contains("unveil-certs") || matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
   // Create and style canvas dynamically
   const canvas = document.createElement("canvas");
   canvas.id = "mouse-trail-canvas";
@@ -379,113 +329,94 @@ if (form) {
   }
 })();
 
-
-// ------------------- Blinking Red Stars Effect -------------------
-const setupSparkles = () => {
-  const existingContainer = document.getElementById('sparkle-container');
-  if (existingContainer) existingContainer.remove();
-
-  const container = document.createElement('div');
-  container.id = 'sparkle-container';
-  document.body.appendChild(container);
-
-  const sparkleEmoji = '✧'; 
-  // Desktop: 67 sparkles, Mobile (<1024px): 25 sparkles – strict user preference
-  const sparkleCount = window.innerWidth > 1024 ? 67 : 25; 
-
-  for (let i = 0; i < sparkleCount; i++) {
-    const sparkle = document.createElement('div');
-    sparkle.className = 'sparkle';
-    sparkle.textContent = sparkleEmoji;
-    
-    // Random position (0-100% left/top)
-    const x = Math.random() * 100;
-    const y = Math.random() * 100;
-    const size = 8 + Math.random() * 12;      // px
-    const delay = Math.random() * 15;         // seconds
-    const duration = 2 + Math.random() * 3;   // seconds
-    const initialRotate = Math.random() * 360;
-    
-    sparkle.style.left = `${x}%`;
-    sparkle.style.top = `${y}%`;
-    sparkle.style.fontSize = `${size}px`;
-    sparkle.style.setProperty('--sparkle-rotate', `${initialRotate}deg`);
-    sparkle.style.animationDelay = `${delay}s`;
-    sparkle.style.animationDuration = `${duration}s`;
-    
-    container.appendChild(sparkle);
-  }
-};
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', setupSparkles);
-} else {
-  setupSparkles();
-}
-
-window.addEventListener('resize', () => {
-  const currentCount = document.querySelectorAll('.sparkle').length;
-  const expectedCount = window.innerWidth > 1024 ? 67 : 25;
-  if ((currentCount > 25 && expectedCount === 25) || (currentCount <= 25 && expectedCount === 67)) {
-    setupSparkles();
-  }
-});
-
-
-// ------------------- Featured Carousel (seamless loop) -------------------
-// The cards are written once in the HTML. Here we append just enough copies to
-// fill the screen, then slide the track by exactly one set width so the loop
-// restarts on an identical frame (no visible jump, no gap).
 const initCarousel = () => {
   const track = document.querySelector('.carousel-track');
   if (!track) return;
+  const viewport = track.parentElement;
+  const previous = document.getElementById('previous-project');
+  const next = document.getElementById('next-project');
+  const toggle = document.getElementById('rotate-projects');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  let visible = false;
   const originals = Array.from(track.children);
-  if (!originals.length) return;
+  // A second copy keeps the transition from the last card to the first seamless.
+  for (const card of originals) {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.tabIndex = -1;
+    for (const link of clone.querySelectorAll('a')) link.tabIndex = -1;
+    track.append(clone);
+  }
+  track.addEventListener('focusin', schedule);
+  track.addEventListener('focusout', () => requestAnimationFrame(schedule));
+  let animation;
+  let cycle;
+  const pixelsPerSecond = 32;
+  function schedule() {
+    if (!animation) return;
+    const hover = matchMedia('(hover:hover)').matches && viewport.matches(':hover');
+    if (!visible || paused || document.hidden || hover || track.matches(':focus-within') || track.querySelector('.active-mobile')) animation.pause();
+    else animation.play();
+  }
+  function measure() {
+    const fraction = animation ? (Number(animation.currentTime) % cycle) / cycle : 0;
+    animation?.cancel();
+    const stride = originals[1].offsetLeft - originals[0].offsetLeft;
+    const distance = stride * originals.length;
+    cycle = distance / pixelsPerSecond * 1000;
+    animation = track.animate(
+      [{ transform: 'translateX(0)' }, { transform: `translateX(-${distance}px)` }],
+      { duration: cycle, iterations: Infinity, easing: 'linear' }
+    );
+    animation.currentTime = fraction * cycle;
+    schedule();
+  }
+  new ResizeObserver(measure).observe(viewport);
+  function advance(direction) {
+    if (!animation) return;
+    const cardTime = cycle / originals.length;
+    const position = Number(animation.currentTime) / cardTime;
+    const index = direction > 0 ? Math.floor(position + .01) + 1 : Math.ceil(position - .01) - 1;
+    animation.currentTime = ((index % originals.length + originals.length) % originals.length) * cardTime;
+  }
+  previous.onclick = () => advance(-1);
+  next.onclick = () => advance(1);
+  function setPaused(value) {
+    paused = value;
+    toggle.firstElementChild.textContent = paused ? '▷' : 'Ⅱ';
+    toggle.ariaLabel = paused ? 'Play slideshow' : 'Pause slideshow';
+    schedule();
+  }
+  toggle.onclick = () => setPaused(!paused);
+  motion.addEventListener('change', () => setPaused(motion.matches));
+  setPaused(paused);
+  for (const event of ['pointerenter','pointerleave']) viewport.addEventListener(event, () => requestAnimationFrame(schedule));
+  document.addEventListener('visibilitychange', schedule);
+  new IntersectionObserver(([entry]) => {visible = entry.isIntersecting; schedule();}).observe(viewport);
 
-  let lastWidth = 0;
-  const build = () => {
-    const viewportWidth = track.parentElement.offsetWidth;
-    if (viewportWidth === lastWidth) return; // ignore mobile URL-bar resizes
-    lastWidth = viewportWidth;
-
-    track.querySelectorAll('[data-clone]').forEach((c) => c.remove());
-
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const setWidth = originals.reduce((w, card) => w + card.offsetWidth + gap, 0);
-    const copies = Math.max(1, Math.ceil(viewportWidth / setWidth));
-
-    for (let n = 0; n < copies; n++) {
-      originals.forEach((card) => {
-        const clone = card.cloneNode(true);
-        clone.dataset.clone = '';
-        clone.setAttribute('aria-hidden', 'true');
-        clone.querySelectorAll('a').forEach((a) => (a.tabIndex = -1));
-        track.appendChild(clone);
-      });
-    }
-
-    const speed = window.innerWidth <= 600 ? 100 : 90; // px per second
-    track.style.setProperty('--loop-width', `${setWidth}px`);
-    track.style.setProperty('--loop-duration', `${(setWidth / speed).toFixed(2)}s`);
-  };
-
-  build();
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(build, 200);
+  let start;
+  let swiped = false;
+  viewport.addEventListener('pointerdown', e => {start = e.clientX; swiped = false; schedule();});
+  viewport.addEventListener('pointercancel', () => {start = undefined; schedule();});
+  viewport.addEventListener('pointerup', e => {
+    if (start !== undefined && Math.abs(e.clientX-start) > 32) {
+      swiped = true;
+      advance(e.clientX < start ? 1 : -1);
+    } else schedule();
+    start = undefined;
   });
-
   // Touch screens: tap a card to show its details (and pause), tap elsewhere to close
   const openCard = (card) => {
     track.querySelectorAll('.active-mobile').forEach((c) => {
       if (c !== card) c.classList.remove('active-mobile');
     });
     if (card) card.classList.toggle('active-mobile');
-    track.classList.toggle('paused', !!track.querySelector('.active-mobile'));
+    schedule();
   };
 
   track.addEventListener('click', (e) => {
+    if (swiped) {swiped = false; return;}
     if (window.innerWidth > 1024 || e.target.closest('.explore-btn')) return;
     const card = e.target.closest('.carousel-card');
     if (!card) return;
@@ -501,7 +432,6 @@ if (document.readyState === 'loading') {
 } else {
   initCarousel();
 }
-
 
 // ------------------- Back to Top Button -------------------
 const initBackToTop = () => {
@@ -538,7 +468,6 @@ if (document.readyState === 'loading') {
   initBackToTop();
 }
 
-
 // ------------------- Terminal Dynamic Typing Effect -------------------
 const initTerminalTyping = () => {
   const terminal = document.querySelector('.cmd-terminal');
@@ -552,6 +481,11 @@ const initTerminalTyping = () => {
   const text2 = para2.getAttribute('data-text') || '';
   const text3 = para3.getAttribute('data-text') || '';
 
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    para2.textContent = text2;
+    para3.textContent = text3;
+    return;
+  }
   // Clear initially
   para2.innerHTML = '';
   para3.innerHTML = '';
@@ -640,6 +574,4 @@ if (document.readyState === 'loading') {
 } else {
   initTerminalTyping();
 }
-
-
 

@@ -4,14 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects</title>
-    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+    <link rel="icon" href="assets/icons/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" />
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
     <div>
@@ -24,14 +26,78 @@
         <div class="container">
             <!-- Projects -->
             <div class="content">
-                <section class="projects"> 
+                <h1 class="project-group-title" id="featured-heading">Featured Projects</h1>
+                <section class="projects featured-projects" aria-labelledby="featured-heading">
+                    <article>
+                        <header><h2>FYP: Sign Detection System</h2></header>
+                        <img class="featured-shot" loading="lazy" decoding="async" src="assets/images/featured/sign-detection.webp" alt="FYP: Sign Detection System project preview" width="1920" height="1080">
+                        <div class="level"><img class="level-icon" src="assets/images/hard.webp" alt="Difficulty: Hard" width="80" height="25"></div>
+                        <p>A navigation aid for visually impaired students looking for a lecturer’s room.</p>
+                        <ul>
+                            <li>Detects room signs in a live video feed with YOLO.</li>
+                            <li>Reads the text on each detected sign with Tesseract OCR.</li>
+                            <li>Speaks the result aloud using text-to-speech, so students can identify the room without reading the sign.</li>
+                        </ul>
+                        <a class="explore-btn" href="https://github.com/winnn25/fyp" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                    </article>
+                    <article>
+                        <header><h2>Enterprise CRM Middleware</h2></header>
+                        <img class="featured-shot" loading="lazy" decoding="async" src="assets/images/featured/enterprise-middleware.webp" alt="Enterprise CRM Middleware project preview" width="1920" height="1080">
+                        <div class="level"><img class="level-icon" src="assets/images/hard.webp" alt="Difficulty: Hard" width="80" height="25"></div>
+                        <p>A .NET email-to-CRM service built for an insurance client upgrading Dynamics 365 CRM.</p>
+                        <ul>
+                            <li>Replaced Microsoft’s retiring Exchange connector with a custom service on Microsoft Graph.</li>
+                            <li>Turns emails from 20+ shared mailboxes into Dynamics 365 cases, around 3,000 a day.</li>
+                            <li>New mailboxes are added through configuration alone; runs as a scheduled single-file executable every 2 minutes.</li>
+                        </ul>
+                    </article>
+                    <article>
+                        <header><h2>Win Scheduler</h2></header>
+                        <img class="featured-shot" loading="lazy" decoding="async" src="assets/images/featured/content-poster.webp" alt="Win Scheduler project preview" width="1920" height="1080">
+                        <div class="level"><img class="level-icon" src="assets/images/hard.webp" alt="Difficulty: Hard" width="80" height="25"></div>
+                        <p>A scheduling dashboard for queuing posts, rendering short videos and publishing them across platforms.</p>
+                        <ul>
+                            <li>Publishes to Facebook, Instagram, Threads, YouTube, TikTok and Pinterest through their official APIs, plus Zernio.</li>
+                            <li>Stores media on Cloudflare R2 and runs the queue on Supabase Postgres with pg_cron, deployed on Vercel.</li>
+                            <li>Checks the queue every minute and emails a summary through Resend when a batch finishes or a post fails.</li>
+                        </ul>
+                        <a class="explore-btn" href="https://winn.vowpixel.com" target="_blank" rel="noopener noreferrer">Live demo</a>
+                    </article>
+                    <article>
+                        <header><h2>Tandem: NASA Space Apps 2026</h2></header>
+                        <img class="featured-shot" loading="lazy" decoding="async" src="assets/images/featured/tandem.webp" alt="Tandem: NASA Space Apps 2026 project preview" width="1920" height="1080">
+                        <div class="level"><img class="level-icon" src="assets/images/hard.webp" alt="Difficulty: Hard" width="80" height="25"></div>
+                        <p>A crew health dashboard built for the 2026 NASA Space Apps Challenge in Kuala Lumpur.</p>
+                        <ul>
+                            <li>Combines body data, crewmates’ observations and cabin microbe readings.</li>
+                            <li>Flags health changes early in an iPhone-style dashboard so the crew can act before problems grow.</li>
+                            <li>Built with HTML, CSS and JavaScript and deployed on Vercel.</li>
+                        </ul>
+                        <a class="explore-btn" href="https://tandem-beta-snowy.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a>
+                    </article>
+                    <article>
+                        <header><h2>ESG Form Automation</h2></header>
+                        <img class="featured-shot" loading="lazy" decoding="async" src="assets/images/featured/esg-automation.webp" alt="ESG Form Automation project preview" width="1920" height="1080">
+                        <div class="level"><img class="level-icon" src="assets/images/hard.webp" alt="Difficulty: Hard" width="80" height="25"></div>
+                        <p>Automates consumption reporting in the client’s Dynamics 365 ESG form.</p>
+                        <ul>
+                            <li>One master Power Automate flow handles more than ten property-specific configurations.</li>
+                            <li>The selected property determines which rules to apply. AI document processing extracts consumption values from the uploaded supporting documents.</li>
+                            <li>The flow calculates the required values and fills in the ESG form in Dynamics 365.</li>
+                            <li>Each field is mapped to its source document, replacing manual entry and cross-checking.</li>
+                        </ul>
+                    </article>
+                </section>
+                <hr class="featured-divider">
+                <h2 class="project-group-title" id="side-heading">Side Projects</h2>
+                <section class="projects" aria-labelledby="side-heading">
                     <article>
                         <header>
                             <span class="date">June 2024</span><br>
-                            <h2><a href="#">Content Py Script</a></h2>
+                            <h2>Content Py Script</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/1.png" alt="Content Py Script"></div>
-                        <div class="level"><img src="assets/images/medium.png" alt="Difficulty: Medium" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/1.webp" alt="Content Py Script"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/medium.webp" alt="Difficulty: Medium" class="level-icon"></div>
                         <p>Automated custom python script that slices long videos into TikTok-ready clips, attaches cover slides, and executes batch rendering.</p>
                         <p><strong>Techniques Used:</strong></p>
                         <ul>
@@ -41,29 +107,13 @@
                         </ul>
                     </article>
 
-                    <article>
-                        <header>
-                            <span class="date">Aug 2024</span><br>
-                            <h2><a href="#">Sign Detection System</a></h2>
-                        </header>
-                        <div class="image fit"><img src="assets/images/2.png" alt="LRN Sign Detection System"></div>
-                        <div class="level"><img src="assets/images/hard.png" alt="Difficulty: Hard" class="level-icon"></div>
-                        <p>Real-time mobile detection system for blind students, recognizing lecturer room signs and speaking them aloud using text-to-speech.</p>
-                        <p><strong>Project Overview:</strong></p>
-                        <ul>
-                            <li>YOLO custom model training</li>
-                            <li>Tesseract OCR text extraction</li>
-                            <li>TTS speech integration</li>
-                        </ul>
-                    </article>
-
-                    <article>
+<article>
                         <header>
                             <span class="date">Sept 2024</span><br>
-                            <h2><a href="#">Movie Review Webpage</a></h2>
+                            <h2>Movie Review Webpage</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/3.png" alt="Movie Review Webpage"></div>
-                        <div class="level"><img src="assets/images/hard.png" alt="Difficulty: Hard" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/3.webp" alt="Movie Review Webpage"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/hard.webp" alt="Difficulty: Hard" class="level-icon"></div>
                         <p>A dynamic film catalog and discussion board featuring responsive user feedback, real-time database updates, and admin dashboards.</p>
                         <p><strong>Project Insights:</strong></p>
                         <ul>
@@ -76,10 +126,10 @@
                     <article>
                         <header>
                             <span class="date">Oct 2024</span><br>
-                            <h2><a href="#">To-Do List App</a></h2>
+                            <h2>To-Do List App</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/4.png" alt="To-Do List App"></div>
-                        <div class="level"><img src="assets/images/easy.png" alt="Difficulty: Easy" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/4.webp" alt="To-Do List App"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/easy.webp" alt="Difficulty: Easy" class="level-icon"></div>
                         <p>A clean and modern task management utility featuring client-side data persistence, category grouping, and smooth transition animations.</p>
                         <p><strong>Techniques Used:</strong></p>
                         <ul>
@@ -92,10 +142,10 @@
                     <article>
                         <header>
                             <span class="date">Dec 2024</span><br>
-                            <h2><a href="#">Admin Panel Design</a></h2>
+                            <h2>Admin Panel Design</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/5.png" alt="Admin Panel Design" class="expandable-image"></div>
-                        <div class="level"><img src="assets/images/medium.png" alt="Difficulty: Medium" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/5.webp" alt="Admin Panel Design" class="expandable-image"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/medium.webp" alt="Difficulty: Medium" class="level-icon"></div>
                         <p>A highly customized backend analytics workspace with animated reporting charts, interactive tooltips, and performance logs.</p>
                         <p><strong>Key Learnings:</strong></p>
                         <ul>
@@ -108,10 +158,10 @@
                     <article>
                         <header>
                             <span class="date">Jan 2025</span><br>
-                            <h2><a href="#">Raspberry Pi Kiosk Setup</a></h2>
+                            <h2>Raspberry Pi Kiosk Setup</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/6.png" alt="Raspberry Pi Kiosk Setup"></div>
-                        <div class="level"><img src="assets/images/medium.png" alt="Difficulty: Medium" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/6.webp" alt="Raspberry Pi Kiosk Setup"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/medium.webp" alt="Difficulty: Medium" class="level-icon"></div>
                         <p>Optimized operating system setup transforming Raspberry Pi hardware into automated public display kiosks with automatic boot cycles.</p>
                         <p><strong>Project Highlights:</strong></p>
                         <ul>
@@ -124,10 +174,10 @@
                     <article>
                         <header>
                             <span class="date">March 2025</span><br>
-                            <h2><a href="#">MathFunApp</a></h2>
+                            <h2>MathFunApp</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/7.png" alt="MathFunApp"></div>
-                        <div class="level"><img src="assets/images/medium.png" alt="Difficulty: Medium" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/7.webp" alt="MathFunApp"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/medium.webp" alt="Difficulty: Medium" class="level-icon"></div>
                         <p>A colorful, playful Android application designed for children to learn basic math ordering and matching through audio-visual feedback.</p>
                         <p><strong>Techniques Used:</strong></p>
                         <ul>
@@ -140,10 +190,10 @@
                     <article>
                         <header>
                             <span class="date">June 2025</span><br>
-                            <h2><a href="#">Snake Game</a></h2>
+                            <h2>Snake Game</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/8.png" alt="Snake Game"></div>
-                        <div class="level"><img src="assets/images/medium.png" alt="Difficulty: Medium" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/8.webp" alt="Snake Game"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/medium.webp" alt="Difficulty: Medium" class="level-icon"></div>
                         <p>A classic retro arcade game running on HTML5 Canvas to practice coordinate-based physics, collision bounds, and rendering cycles.</p>
                         <p><strong>Techniques Used:</strong></p>
                         <ul>
@@ -156,10 +206,10 @@
                     <article>
                         <header>
                             <span class="date">June 2025</span><br>
-                            <h2><a href="#">Product Recommender</a></h2>
+                            <h2>Product Recommender</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/9.png" alt="Product Recommender"></div>
-                        <div class="level"><img src="assets/images/medium.png" alt="Difficulty: Medium" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/9.webp" alt="Product Recommender"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/medium.webp" alt="Difficulty: Medium" class="level-icon"></div>
                         <p>An e-commerce item matching module displaying related goods based on category matching and automated price ranges in real time.</p>
                         <p><strong>Techniques Used:</strong></p>
                         <ul>
@@ -172,10 +222,10 @@
                     <article>
                         <header>
                             <span class="date">July 2025</span><br>
-                            <h2><a href="#">Invisibility Cloak</a></h2>
+                            <h2>Invisibility Cloak</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/10.png" alt="Invisibility Cloak"></div>
-                        <div class="level"><img src="assets/images/easy.png" alt="Difficulty: Easy" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/10.webp" alt="Invisibility Cloak"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/easy.webp" alt="Difficulty: Easy" class="level-icon"></div>
                         <p>A fun video filter utilizing computer vision to detect, mask, and subtract specific color tones from real-time webcam streams.</p>
                         <p><strong>Techniques Used:</strong></p>
                         <ul>
@@ -188,10 +238,10 @@
                     <article>
                         <header>
                             <span class="date">July 2025</span><br>
-                            <h2><a href="#">Cartoonized Webcam Filter</a></h2>
+                            <h2>Cartoonized Webcam Filter</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/11.png" alt="Cartoonized Webcam Filter"></div>
-                        <div class="level"><img src="assets/images/easy.png" alt="Difficulty: Easy" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/11.webp" alt="Cartoonized Webcam Filter"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/easy.webp" alt="Difficulty: Easy" class="level-icon"></div>
                         <p>An artistic live webcam stream filter that smooths flat textures while preserving sharp edge borders using bilateral filters.</p>
                         <p><strong>Techniques Used:</strong></p>
                         <ul>
@@ -204,10 +254,10 @@
                     <article>
                         <header>
                             <span class="date">July 2025</span><br>
-                            <h2><a href="#">Ghibli-fy</a></h2>
+                            <h2>Ghibli-fy</h2>
                         </header>
-                        <div class="image fit"><img src="assets/images/12.png" alt="Ghibli-fy"></div>
-                        <div class="level"><img src="assets/images/easy.png" alt="Difficulty: Easy" class="level-icon"></div>
+                        <div class="image fit"><img loading="lazy" decoding="async" src="assets/images/12.webp" alt="Ghibli-fy"></div>
+                        <div class="level"><img loading="lazy" decoding="async" src="assets/images/easy.webp" alt="Difficulty: Easy" class="level-icon"></div>
                         <p>An artificial intelligence stylization playground that transforms photos into classic Ghibli layouts using pre-trained neural networks.</p>
                         <p><strong>Techniques Used:</strong></p>
                         <ul>
@@ -217,41 +267,15 @@
                         </ul>
                     </article>
 
-                    <article>
-                        <header>
-                            <span class="date">Present</span><br>
-                            <h2><a href="#">Personal AI Chatbot</a></h2>
-                        </header>
-                        <div class="image fit"><img src="assets/images/13.png" alt="Personal AI Chatbot"></div>
-                        <div class="level"><img src="assets/images/hard.png" alt="Difficulty: Hard" class="level-icon"></div>
-                        <p>An interactive, personalized chatbot interface utilizing open-source language models to answer visitor inquiries about my portfolio.</p>
-                        <p><strong>Techniques Used:</strong></p>
-                        <ul>
-                            <li>Custom prompt engineering</li>
-                            <li>Context model injection</li>
-                            <li>Transformers execution flows</li>
-                        </ul>
-                    </article>
-                    
                 </section>
            </div>
 
-           <!-- AI Chatbot 
-            <div class="ai-chatbot">
-                <div id="chat-container">
-                    <div id="chat-box" class="chat-box"></div>
-                    <input type="text" id="chat-input" placeholder="Ask me anything...">
-                    <button onclick="sendMessage()">Send</button>
-                </div>
-            </div>-->
+
 
         </div>
 
         <div class="copyright" id="footer"></div>
     </div>
-
-    <script src="data.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@huggingface/transformers@1.1.0/dist/transformers.min.js"></script>
     <script src="script.js"></script>
 
 </body>

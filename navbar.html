@@ -1,5 +1,5 @@
 <nav>
-  <img src="assets/images/logo.png" class="logo" />
+  <img src="assets/images/logo.png" class="logo" alt="Winn" />
 
   <ul id="sideMenu">
     <li><a href="index.html#header">Home</a></li>
@@ -9,8 +9,9 @@
     <li><a href="projects.html">Projects</a></li>
     <li><a href="certs.html">Certs</a></li>
     <li><a href="contact.html">Contact</a></li>
-    <i class="fas fa-times" onclick="closeMenu()"></i>
+    <li><button type="button" class="menu-control menu-close" aria-label="Close navigation">×</button></li>
   </ul>
 
-  <i class="fas fa-bars" onclick="openMenu()"></i>
+  <button type="button" class="theme-toggle" aria-label="Switch theme">☀</button>
+  <button type="button" class="menu-control" aria-label="Open navigation" aria-controls="sideMenu" aria-expanded="false">☰</button>
 </nav>

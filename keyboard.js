@@ -4,7 +4,6 @@
  * ==============================================
  */
 
-import { Application } from "https://unpkg.com/@splinetool/runtime@1.12.0/build/runtime.js";
 import { SKILLS } from "./skills-data.js";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -169,47 +168,16 @@ export async function initKeyboardScene(config) {
     return el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
   };
 
+  const poster = document.getElementById("keyboard-poster");
   const renderFallback = () => {
-    if (canvas) {
-      canvas.style.display = "none";
-    }
-    let fallback = document.getElementById("fallback-keyboard-image");
-    if (fallback) return;
-
-    fallback = document.createElement("img");
-    fallback.id = "fallback-keyboard-image";
-    fallback.src = "assets/images/keyboard.png";
-    fallback.alt = "Keyboard Fallback";
-    
-    // Position and style the image beautifully and responsively inside the wrapper
-    fallback.style.position = "absolute";
-    fallback.style.bottom = "20px";
-    fallback.style.left = "50%";
-    fallback.style.transform = "translateX(-50%)";
-    fallback.style.width = "90%";
-    fallback.style.maxHeight = "70%";
-    fallback.style.objectFit = "contain";
-    fallback.style.pointerEvents = "none";
-    fallback.style.zIndex = "5";
-    fallback.style.opacity = "0.85";
-
-    if (canvas && canvas.parentElement) {
-      canvas.parentElement.appendChild(fallback);
-    }
+    canvas.style.visibility = "hidden";
+    poster.hidden = false;
+    canvas.parentElement.dataset.scene = "poster";
+    document.getElementById("kbd-desc").hidden = true;
   };
 
-  // Check if WebGL is supported
-  const isWebGLSupported = () => {
-    try {
-      const c = document.createElement("canvas");
-      return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
-    } catch (e) {
-      return false;
-    }
-  };
-
-  if (!isWebGLSupported()) {
-    console.warn("WebGL not supported. Switching to high-fidelity 2D interactive fallback.");
+  // Let Spline initialize its own context on WebGL-capable devices.
+  if (!window.WebGL2RenderingContext && !window.WebGLRenderingContext) {
     renderFallback();
     return null;
   }
@@ -224,6 +192,7 @@ export async function initKeyboardScene(config) {
   }
 
   try {
+    const { Application } = await import("https://unpkg.com/@splinetool/runtime@1.12.0/build/runtime.js");
     const app = new Application(canvas);
     let isMobile = window.matchMedia("(max-width: 767px)").matches;
 
@@ -237,6 +206,8 @@ export async function initKeyboardScene(config) {
     }
 
     // Capture original transform from Spline scene to keep user editor rotation/position intact
+    poster.hidden = true;
+    canvas.parentElement.dataset.scene = "interactive";
     const originalRotation = { x: kbd.rotation.x, y: kbd.rotation.y, z: kbd.rotation.z };
     const originalPosition = { x: kbd.position.x, y: kbd.position.y, z: kbd.position.z };
     const originalScale = { x: kbd.scale.x, y: kbd.scale.y, z: kbd.scale.z };
@@ -266,7 +237,7 @@ export async function initKeyboardScene(config) {
 
     function updateKeyboardScale(instant = false) {
       const scaleOffset = getScaleOffset();
-      if (instant) {
+      if (instant || !window.gsap) {
         kbd.scale.x = originalScale.x * scaleOffset;
         kbd.scale.y = originalScale.y * scaleOffset;
         kbd.scale.z = originalScale.z * scaleOffset;
@@ -312,6 +283,11 @@ export async function initKeyboardScene(config) {
       }
     });
 
+    app.addEventListener("mouseDown", (event) => {
+      const skill = SKILLS[event.target.name];
+      if (skill) onSkillChange(skill);
+    });
+
     // --- Real keyboard type-along ---
     window.addEventListener("keyup", () => {
       if (isInputFocused()) return;
@@ -328,6 +304,11 @@ export async function initKeyboardScene(config) {
         app.setVariable("desc", skill.shortDescription);
       }
     });
+
+    if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      updateKeyboardScale(true);
+      return app;
+    }
 
     // --- Reveal animation (elastic pop-in + staggered keycaps) ---
     async function revealKeyboard() {

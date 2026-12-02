@@ -4,15 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Win's Portfolio</title>
-    <link rel="icon" href="assets/icons/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+    <link rel="icon" href="assets/icons/favicon.ico?v=2" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=2" />
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  </head>
+  <script src="theme.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
   <body>
     <div id="header">
       <header class="site-header">
@@ -20,7 +22,7 @@
           <div id="navbar"></div>
         </div>
       </header>
-      
+
       <div class="container hero-container">
         <div class="hero-flex-layout">
           <div class="header-text">
@@ -28,7 +30,7 @@
             <h1> Ashwin Kullanthaivel </h1>
 
             <p class="role-line">
-              And I'm <span id="typed-article">a</span> <span id="typed-role"></span><span class="typed-caret">|</span>
+              And I'm a <span class="role-name"><span id="typed-role">Web</span> Developer</span>
             </p>
 
             <div class="hero-actions">
@@ -39,15 +41,18 @@
 
           <div class="keyboard-3d-side-wrapper">
             <div class="keyboard-3d-wrapper">
+              <img id="keyboard-poster" src="assets/images/keyboard.png" alt="Ashwin’s original 3D skills keyboard" />
+              <canvas id="canvas3d" aria-label="Interactive 3D skills keyboard"></canvas>
+            </div>
               <div class="keyboard-info-box">
                 <h3 id="kbd-heading" class="kbd-heading">3D Skills Keyboard</h3>
-                <p id="kbd-desc" class="kbd-desc">Hover over any key or type on your physical keyboard to reveal my skills & tech stack!</p>
+                <p id="kbd-desc" class="kbd-desc">Tap or hover on a key to explore my skills.</p>
               </div>
-              <canvas id="canvas3d"></canvas>
-            </div>
+
           </div>
         </div>
       </div>
+
     </div>
 
     <!------------- About -------------->
@@ -55,7 +60,7 @@
       <div class="container">
         <div class="row">
           <div class="about-col-1">
-            <img src="assets/images/user.png" />
+            <img loading="lazy" alt="Ashwin Kullanthaivel" src="assets/images/user.webp" />
           </div>
           <div class="about-col-2">
             <h1 class="subtitle">About Me</h1>
@@ -77,9 +82,9 @@
                 <div class="cmd-line cmd-header-gap">&nbsp;</div>
                 <div class="cmd-line"><span class="cmd-prompt">C:\Users\Ashwin&gt;</span> <span class="cmd-typed">type about_me.txt</span></div>
                 <div class="cmd-content">
-                  <p id="cmd-para-1">An ambitious Computer Science Eng. graduate turned builder, currently working as a Web Developer at Purple Connect, where I develop and customize Microsoft Dynamics 365 solutions, build system integrations, and automate business processes for enterprise clients.</p>
-                  <p id="cmd-para-2" class="typing-text" data-text="My background spans software development, data analysis, and AI, with hands-on experience in Python, SQL, Java, PHP, and C++. I enjoy turning complex problems into scalable solutions, whether that's through code, design, or automation."></p>
-                  <p id="cmd-para-3" class="typing-text" data-text="What started as curiosity became a genuine obsession with learning and building. Today, I'm focused on continuously improving my craft, creating impactful technology, and pushing myself toward becoming a world-class developer."></p>
+                  <p id="cmd-para-1">I’m a Computer Science Engineering graduate and a Web Developer at Purple Connect. I build and support Microsoft Dynamics 365 systems for clients in insurance, banking and property, including Zurich Malaysia, CIMB and Tuan Sing.</p>
+                  <p id="cmd-para-2" class="typing-text" data-text="My day ranges from writing .NET integrations with Microsoft Graph to customising CRM with JavaScript and business rules, building Power Automate flows and troubleshooting SQL in production. I helped deliver a weekend production cutover and supported the email and case workflows people relied on after the switch."></p>
+                  <p id="cmd-para-3" class="typing-text" data-text="Outside work, I build AI projects, automation tools and hackathon apps. One of my favourites is Tandem, a crew health dashboard we built for the 2026 NASA Space Apps Challenge. Each project gives me a new problem to figure out and brings me a little closer to becoming a world-class developer."></p>
                 </div>
               </div>
             </div>
@@ -160,108 +165,108 @@
     <div id="portfolio" class="work-carousel-section">
       <div class="container">
         <h1 class="subtitle">Featured</h1>
-        <p class="section-desc">A showcase of interactive designs, automated tools, and full-stack applications. Hover over any card to pause the carousel and explore deeper project details.</p>
-        
+        <p class="section-desc">Selected work from my job, my degree and my own builds.</p>
+
+        <div class="slide-controls" role="group" aria-label="Featured project controls">
+          <button type="button" id="previous-project" aria-label="Previous project"><span class="slide-arrow previous" aria-hidden="true"></span></button>
+          <button type="button" id="rotate-projects" aria-label="Pause slideshow"><span aria-hidden="true">Ⅱ</span></button>
+          <button type="button" id="next-project" aria-label="Next project"><span class="slide-arrow" aria-hidden="true"></span></button>
+        </div>
         <div class="carousel-viewport">
           <div class="carousel-track">
-            
-            <!-- Card 1: Sign Detection System -->
-            <div class="carousel-card">
+            <div class="carousel-card" tabindex="0">
               <div class="card-img-wrapper">
-                <img src="assets/images/2.png" alt="Sign Detection System" />
-                <div class="card-badge">FYP Project</div>
+                <img src="assets/images/featured/sign-detection.webp" alt="FYP: Sign Detection System project preview" loading="lazy" decoding="async" width="1920" height="1080">
               </div>
               <div class="card-content">
-                <h3>Sign Detection System</h3>
-                <p class="short-desc">Real-time lecturer room sign recognition and audio voice navigation.</p>
+                <span class="card-badge">FYP PROJECT</span>
+                <h3>FYP: Sign Detection System</h3>
+                <p class="short-desc">Recognizes room signs and speaks directions for visually impaired students.</p>
                 <div class="hover-details">
                   <div>
-                    <div class="hover-title">Sign Detection System</div>
-                    <p class="long-desc">Real-time mobile detection system for blind students, recognizing lecturer room signs and speaking them aloud using text-to-speech.</p>
-                    <div class="tech-tags">
-                      <span>YOLO Model</span>
-                      <span>Tesseract OCR</span>
-                      <span>TTS Voice</span>
-                    </div>
+                    <div class="hover-title">FYP: Sign Detection System</div>
+                    <p class="long-desc">Reads lecturer room signs from live video with OCR, then speaks the result so students can find their way.</p>
+                    <div class="tech-tags"><span>YOLO</span><span>Tesseract OCR</span><span>Text-to-Speech</span><span>Python</span></div>
                   </div>
-                  <a href="https://github.com/winnn25/fyp" target="_blank" class="explore-btn">View full code <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                  <a class="explore-btn" href="https://github.com/winnn25/fyp" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+
                 </div>
               </div>
             </div>
-
-            <!-- Card 2: Admin Panel Design -->
-            <div class="carousel-card">
+            <div class="carousel-card" tabindex="0">
               <div class="card-img-wrapper">
-                <img src="assets/images/5.png" alt="Admin Panel Design" />
-                <div class="card-badge">UI/UX Design</div>
+                <img src="assets/images/featured/enterprise-middleware.webp" alt="Enterprise CRM Middleware project preview" loading="lazy" decoding="async" width="1920" height="1080">
               </div>
               <div class="card-content">
-                <h3>Admin Panel Design</h3>
-                <p class="short-desc">Customized workspace featuring reporting charts and performance logs.</p>
+                <span class="card-badge">ENTERPRISE</span>
+                <h3>Enterprise CRM Middleware</h3>
+                <p class="short-desc">Turns emails from 20+ shared mailboxes into Dynamics 365 cases for an insurer.</p>
                 <div class="hover-details">
                   <div>
-                    <div class="hover-title">Admin Panel Design</div>
-                    <p class="long-desc">A highly customized backend analytics workspace with animated reporting charts, interactive tooltips, and performance logs.</p>
-                    <div class="tech-tags">
-                      <span>Reporting Charts</span>
-                      <span>Custom Themes</span>
-                      <span>Grid Layouts</span>
-                    </div>
+                    <div class="hover-title">Enterprise CRM Middleware</div>
+                    <p class="long-desc">Custom .NET service that replaced Microsoft’s retiring Exchange connector, pulling ~3,000 emails a day through Microsoft Graph into CRM.</p>
+                    <div class="tech-tags"><span>.NET</span><span>Microsoft Graph</span><span>Azure AD</span><span>Dynamics 365</span></div>
                   </div>
+
                 </div>
               </div>
             </div>
-
-            <!-- Card 3: Movie Review Webpage -->
-            <div class="carousel-card">
+            <div class="carousel-card" tabindex="0">
               <div class="card-img-wrapper">
-                <img src="assets/images/3.png" alt="Movie Review Webpage" />
-                <div class="card-badge">Full Stack</div>
+                <img src="assets/images/featured/content-poster.webp" alt="Win Scheduler project preview" loading="lazy" decoding="async" width="1920" height="1080">
               </div>
               <div class="card-content">
-                <h3>Movie Review Webpage</h3>
-                <p class="short-desc">Film discussion catalog utilizing database synchronization.</p>
+                <span class="card-badge">AUTOMATION</span>
+                <h3>Win Scheduler</h3>
+                <p class="short-desc">Schedules and publishes social posts from one calendar.</p>
                 <div class="hover-details">
                   <div>
-                    <div class="hover-title">Movie Review Webpage</div>
-                    <p class="long-desc">A dynamic film catalog and discussion board featuring responsive user feedback, real-time database updates, and admin dashboards.</p>
-                    <div class="tech-tags">
-                      <span>PHP Backend</span>
-                      <span>SQL Database</span>
-                      <span>CRUD Controls</span>
-                    </div>
+                    <div class="hover-title">Win Scheduler</div>
+                    <p class="long-desc">Queues content, renders short videos and schedules posts across Facebook, Instagram, Threads, YouTube and TikTok.</p>
+                    <div class="tech-tags"><span>Meta Graph API</span><span>Threads API</span><span>Zernio API</span></div>
                   </div>
-                  <a href="https://github.com/winnn25/movie-review-system" target="_blank" class="explore-btn">View full code <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                  <a class="explore-btn" href="https://winn.vowpixel.com" target="_blank" rel="noopener noreferrer">Live demo</a>
+
                 </div>
               </div>
             </div>
-
-            <!-- Card 4: Product Recommender -->
-            <div class="carousel-card">
+            <div class="carousel-card" tabindex="0">
               <div class="card-img-wrapper">
-                <img src="assets/images/9.png" alt="Product Recommender" />
-                <div class="card-badge">React Component</div>
+                <img src="assets/images/featured/tandem.webp" alt="Tandem: NASA Space Apps 2026 project preview" loading="lazy" decoding="async" width="1920" height="1080">
               </div>
               <div class="card-content">
-                <h3>Product Recommender</h3>
-                <p class="short-desc">E-commerce matching module sorting category and price ranges.</p>
+                <span class="card-badge">HACKATHON</span>
+                <h3>Tandem: NASA Space Apps 2026</h3>
+                <p class="short-desc">Helps astronauts catch health changes early on long missions.</p>
                 <div class="hover-details">
                   <div>
-                    <div class="hover-title">Product Recommender</div>
-                    <p class="long-desc">An e-commerce item matching module displaying related goods based on category matching and automated price ranges in real time.</p>
-                    <div class="tech-tags">
-                      <span>Rule Filters</span>
-                      <span>React Engine</span>
-                      <span>FakeStoreAPI</span>
-                    </div>
+                    <div class="hover-title">Tandem: NASA Space Apps 2026</div>
+                    <p class="long-desc">Built for NASA Space Apps 2026 in Kuala Lumpur. Combines body data, crewmates’ observations and cabin microbe readings to flag health changes early.</p>
+                    <div class="tech-tags"><span>HTML/CSS/JS</span><span>Vercel</span></div>
                   </div>
-                  <a href="https://github.com/winnn25/ai_product_recommender" target="_blank" class="explore-btn">View full code <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <a class="explore-btn" href="https://tandem-beta-snowy.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo</a>
+
                 </div>
               </div>
             </div>
+            <div class="carousel-card" tabindex="0">
+              <div class="card-img-wrapper">
+                <img src="assets/images/featured/esg-automation.webp" alt="ESG Form Automation project preview" loading="lazy" decoding="async" width="1920" height="1080">
+              </div>
+              <div class="card-content">
+                <span class="card-badge">POWER AUTOMATE</span>
+                <h3>ESG Form Automation</h3>
+                <p class="short-desc">Turns supporting documents into monthly ESG figures for 10+ properties.</p>
+                <div class="hover-details">
+                  <div>
+                    <div class="hover-title">ESG Form Automation</div>
+                    <p class="long-desc">One flow selects the property’s rules, extracts consumption values with AI and calculates the fields for its Dynamics 365 ESG form.</p>
+                    <div class="tech-tags"><span>Power Automate</span><span>Power Apps</span><span>AI document processing</span><span>Dynamics 365</span></div>
+                  </div>
 
-            <!-- Add new featured cards above this line. script.js copies them to make the seamless loop. -->
-
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -281,46 +286,30 @@
           </div>
           <div class="lets-talk-actions">
             <a href="contact.html" class="cta cta-primary">Let's Talk <i class="fa-solid fa-paper-plane"></i></a>
-            <a href="assets/images/my-cv.pdf" download="Ashwin-Kullanthaivel-CV.pdf" class="cta cta-ghost">Download CV <i class="fa-solid fa-download"></i></a>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="copyright" id="footer"></div>
+    <footer class="copyright" id="footer">
+      <p>&copy; 2026 Winn. All rights reserved. <br>On a mission to become a world-class developer.</p>
+    </footer>
 
     <script src="script.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script type="module">
-      import { initKeyboardScene } from "./keyboard.js";
-
-      const headingEl = document.getElementById("kbd-heading");
-      const descEl = document.getElementById("kbd-desc");
-
+      import { initKeyboardScene } from './keyboard.js';
+      const heading = document.getElementById('kbd-heading');
+      const description = document.getElementById('kbd-desc');
       initKeyboardScene({
-        canvas: document.getElementById("canvas3d"),
-        scenePath: "./assets/skills-keyboard.spline",
-        soundsPath: "./assets/keycap-sounds",
-        onSkillChange: (skill) => {
-          if (skill) {
-            headingEl.textContent = skill.label;
-            headingEl.style.color = skill.color || "#ff004f";
-            descEl.textContent = skill.shortDescription;
-            if (skill.name === "github" || skill.name === "vercel") {
-              headingEl.style.textShadow = "0 0 3px #ffffff, 0 0 6px #ffffff, 0 0 12px #ffffff";
-            } else if (skill.name === "prettier") {
-              headingEl.style.textShadow = "0 0 4px #ffffff, 0 0 8px rgba(255, 255, 255, 0.7)";
-            } else {
-              headingEl.style.textShadow = "none";
-            }
-          } else {
-            headingEl.textContent = "3D Skills Keyboard";
-            headingEl.style.color = "#ffffff";
-            headingEl.style.textShadow = "none";
-            descEl.textContent = "Hover over any key or type on your physical keyboard to reveal my skills & tech stack!";
-          }
-        },
-      }).catch(console.error);
+        canvas: document.getElementById('canvas3d'),
+        scenePath: './assets/skills-keyboard.spline',
+        soundsPath: './assets/keycap-sounds',
+        onSkillChange(skill) {
+          heading.textContent = skill?.label || '3D Skills Keyboard';
+          description.textContent = skill?.shortDescription || 'Tap or hover on a key to explore my skills.';
+        }
+      });
     </script>
   </body>
 </html>
